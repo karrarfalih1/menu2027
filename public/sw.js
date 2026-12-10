@@ -18,7 +18,7 @@ self.addEventListener("push", (event) => {
         renotify: true,
         requireInteraction: true,
         vibrate: [500, 150, 500, 150, 900],
-        icon: "/pwa-icon/192",
+        icon: "/icons/icon-192.png",
         dir: "rtl",
         lang: "ar",
         data: { url },

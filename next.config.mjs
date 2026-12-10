@@ -1,6 +1,7 @@
-import type { NextConfig } from "next";
+// JavaScript لا TypeScript: الاستضافة المُدارة تغلّف ملف الإعداد وتفشل مع .ts.
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {
@@ -14,14 +15,6 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 

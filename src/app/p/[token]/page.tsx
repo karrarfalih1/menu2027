@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[token]">): Pro
     title: "متابعة طلبك",
     manifest: `/p/${token}/manifest.webmanifest`,
     appleWebApp: { capable: true, title: "طلبي", statusBarStyle: "default" },
-    icons: { apple: "/pwa-icon/180" },
+    icons: { apple: "/icons/icon-180.png" },
     robots: { index: false, follow: false },
   };
 }

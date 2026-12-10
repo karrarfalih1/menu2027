@@ -67,6 +67,7 @@ cloudflared tunnel --url http://localhost:3000
 ### على استضافة مُدارة (مثل Hostinger Cloud: Node.js Web App)
 
 - اختر Node.js 24، وأمر البناء `npm run build`، وأمر التشغيل `npm start`.
+- البناء بـ Webpack (`next build --webpack`) لا Turbopack: خوادم Hostinger لا تشغّل مترجم Next.js الأصلي بسبب glibc قديم، فيعمل بنسخة WASM لا يدعمها Turbopack. لا تُرجع ملف الإعداد إلى `next.config.ts`، ولا تستعمل `next/og`.
 - لا تضبط `NODE_ENV=production` قبل البناء، فالبناء يحتاج حزم التطوير.
 - اضبط `PAGER_DB_PATH=~/pager-data/pager.db` حتى لا تُمسح البيانات مع إعادة النشر.
 - هذه الاستضافات توقف التطبيق حين يخمل، لذلك أضف مهمة Cron كل دقيقة:
