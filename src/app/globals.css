@@ -22,3 +22,27 @@ body {
   color: var(--foreground);
   font-family: var(--font-cairo), sans-serif;
 }
+
+@keyframes ready-flash {
+  0%, 100% { background-color: #059669; }
+  50% { background-color: #10b981; }
+}
+
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-14deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media print {
+  @page { size: 80mm auto; margin: 4mm; }
+  body { background: #fff; }
+}

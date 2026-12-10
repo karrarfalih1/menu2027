@@ -19,6 +19,8 @@ export type Restaurant = {
   tagline?: string;
   currency: string;
   phone?: string;
+  /** منطقة IANA الزمنية؛ عليها يُبنى اليوم التشغيلي وترقيم الطلبات. */
+  timeZone: string;
   categories: MenuCategory[];
 };
 
@@ -29,6 +31,7 @@ const restaurants: Restaurant[] = [
     tagline: "مأكولات شرقية وغربية",
     currency: "د.ع",
     phone: "07700000000",
+    timeZone: "Asia/Baghdad",
     categories: [
       {
         id: "starters",

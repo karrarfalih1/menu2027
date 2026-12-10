@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { formatPrice, getRestaurant, getRestaurantSlugs } from "@/lib/menu";
 
 export async function generateStaticParams() {
@@ -13,7 +14,15 @@ export async function generateMetadata({
   return { title: restaurant ? `منيو ${restaurant.name}` : "المنيو" };
 }
 
-export default async function MenuPage({ params }: PageProps<"/[slug]">) {
+export default function MenuPage({ params }: PageProps<"/[slug]">) {
+  return (
+    <Suspense fallback={<main className="mx-auto w-full max-w-2xl flex-1" aria-busy="true" />}>
+      <Menu params={params} />
+    </Suspense>
+  );
+}
+
+async function Menu({ params }: { params: PageProps<"/[slug]">["params"] }) {
   const restaurant = await getRestaurant((await params).slug);
   if (!restaurant) notFound();
 
